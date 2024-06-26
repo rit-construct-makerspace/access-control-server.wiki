@@ -1,6 +1,8 @@
 The database layer of this application is assumed as a PostgreSQL server. For the purposes of local development, an image for a compatible PostgreSQL Docker container is provided at the root of the project. 
 
-The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#). The schema is as follows
+# Schema
+
+The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#knex-migrations). The schema is as follows
 
 * Announcements
     * id: int, not null, **Primary Key**
@@ -107,3 +109,9 @@ The database schema contains 15 tables in addition to 2 additional tables for us
 
 * __knex_migrations__
 * __knex_migrations_lock__
+
+
+
+# Knex Migrations
+
+The Database Handler layer is done with [Knex.js](https://knexjs.org/)
