@@ -2,7 +2,7 @@ The database layer of this application is assumed as a PostgreSQL server. For th
 
 # Schema
 
-The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#knex-migrations). The schema is as follows
+The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#migrations). The schema is as follows
 
 * Announcements
     * id: int, not null, **Primary Key**
@@ -112,6 +112,36 @@ The database schema contains 15 tables in addition to 2 additional tables for us
 
 
 
-# Knex Migrations
+# Database Handling
 
-The Database Handler layer is done with [Knex.js](https://knexjs.org/)
+The Database Handler layer is done with [Knex.js](https://knexjs.org/). This package is responsible for migrations and querying. The Knex initialization and migration sources are located in [server/src/db](https://github.com/rit-construct-makerspace/makerspace/tree/master/server/src/db). 
+
+Object models for each data table are located at [server/src/models](https://github.com/rit-construct-makerspace/makerspace/tree/master/server/src/models). These models contain TypeScript compatible translations for each column in the corresponding tables.
+
+The repositories for each table are located at [server/src/repositories](https://github.com/rit-construct-makerspace/makerspace/tree/master/server/src/repositories). Each repository contains CRUD operations for the data in the corresponding table. Take note that some CRUD operations are intentionally missing for data integrity and security.
+
+Resolvers are located at [server/src/resolvers](https://github.com/rit-construct-makerspace/makerspace/tree/master/server/src/resolvers). Resolvers have been made for certain tables that are often queried in the front-end. These Resolvers are a feature of GraphQL. For more information on this feature, see [GraphQL's documentation on Resolvers](https://www.apollographql.com/docs/apollo-server/data/resolvers/).
+
+
+
+## Migrations
+
+The Knex package allows for simple and quick data migrations. This is particularly useful for local testing. A few commands of particular use are listed below:
+
+#### Migrate the schema to the defined database
+```
+npm run knex:migrate:latest
+```
+
+##### Revert a migration
+```
+npm run knex:migrate:rollback
+```
+
+#### Push test data to database
+> The working directory must be server/src/db for this command to work.
+```
+knex seed:run --specific=seed_test_data.ts --knexfile knexFile.ts
+```
+
+
