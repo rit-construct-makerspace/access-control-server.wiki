@@ -133,7 +133,7 @@ The Knex package allows for simple and quick data migrations. This is particular
 npm run knex:migrate:latest
 ```
 
-##### Revert a migration
+#### Revert a migration
 ```
 npm run knex:migrate:rollback
 ```
