@@ -128,17 +128,17 @@ Resolvers are located at [server/src/resolvers](https://github.com/rit-construct
 
 The Knex package allows for simple and quick data migrations. This is particularly useful for local testing. A few commands of particular use are listed below:
 
-#### Migrate the schema to the defined database
+### Migrate the schema to the defined database
 ```
 npm run knex:migrate:latest
 ```
 
-#### Revert a migration
+### Revert a migration
 ```
 npm run knex:migrate:rollback
 ```
 
-#### Push test data to database
+### Push test data to database
 > The working directory must be server/src/db for this command to work.
 ```
 knex seed:run --specific=seed_test_data.ts --knexfile knexFile.ts
