@@ -79,3 +79,7 @@ ex: `"http://localhost:3000/graphql"`
 The url of the client's login page.
 
 ex: `"http://localhost:3000/login"`
+
+## `PUBLIC_URL`
+
+The path where the react app will be running. This will be `"/app"`.
