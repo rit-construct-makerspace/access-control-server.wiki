@@ -78,4 +78,4 @@ ex: `"http://localhost:3000/graphql"`
 ## `REACT_APP_LOGIN_URL`
 The url of the client's login page.
 
-: `"http://localhost:3000/login"`
+ex: `"http://localhost:3000/login"`
