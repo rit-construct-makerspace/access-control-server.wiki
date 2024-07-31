@@ -83,3 +83,11 @@ ex: `"http://localhost:3000/login"`
 ## `PUBLIC_URL`
 
 The path where the react app will be running. This will be `"/app"`.
+
+## `API_NORMAL_LOGGING`
+
+If true, successful modifying API calls will be reported as an Audit Log entry.
+
+## `API_DEBUG_LOGGING`
+
+If true, errors in any API call will be reported as an Audit Log entry.
