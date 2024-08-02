@@ -12,6 +12,25 @@ The Makerspace application contains a _server_ and _client_ subsystem. The serve
 
 ## Server
 
+The server is written in TypeScript using NodeJS Express with Apollo server included as a GraphQL query handler. The server uses Knex as a database adapter and SQL queryer. 
+
+### Shibboleth Authentication
+
+### Machine API
+
+### GraphQL Handler
+
+### Web Service
+
+### SQL-to-GraphQL Serving
+
+### Knex Migrations
+
+
 ## Client
+
+### Static Assets
+
+### 
 
 ## Database
