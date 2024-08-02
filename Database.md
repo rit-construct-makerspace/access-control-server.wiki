@@ -144,4 +144,12 @@ npm run knex:migrate:rollback
 knex seed:run --specific=seed_test_data.ts --knexfile knexFile.ts
 ```
 
+# Querying
+
+## Schemas
+
+## Repsoitories
+
+## Resolvers
+
 
