@@ -8,3 +8,40 @@ SAML Authentication is enabled in **staging** and **production** builds. Develop
 
 # Strategy
 
+Tha Application uses [passport-saml](https://www.passportjs.org/packages/passport-saml/) to send SAML2 requests and decrypt responses. passport-saml holds a "strategy" which contains various attributes that alter the SAML request. The strategy necessary for securely communicating with SHibboleth is as follows:
+```ts
+  const authStrategy = new SamlStrategy(
+    {
+      //The url to the application's metadata (`ISSUER` in .env)
+      issuer: issuer,
+      
+      //The url where the SAML response will be sent and handled (`CALLBACK_URL` in .env)
+      callbackUrl: callbackUrl,
+
+      //The url where the SAML request will be sent (`ENTRY_POINT` in .env)
+      entryPoint: entryPoint,
+
+      //The 
+      identifierFormat: process.env.ID_FORMAT ?? "",
+      decryptionPvk: process.env.SSL_PVKEY ?? "",
+      //privateKey: process.env.SSL_PVKEY ?? "",
+      cert: process.env.IDP_PUBKEY ?? "",
+      //validateInResponseTo: ValidateInResponseTo.never,
+      disableRequestedAuthnContext: true,
+      signatureAlgorithm: "sha256",
+      //wantAssertionsSigned: true,
+      digestAlgorithm: "sha256",
+  
+      // TODO production solution
+      acceptedClockSkewMs: 180, // "SAML assertion not yet valid" fix
+    },
+    (profile: any, done: any) => {
+      // your body implementation on success, this is where we get attributes from the idp
+      return done(null, profile);
+    },
+    (profile: any, done: any) => {
+      // your body implementation on success, this is where we get attributes from the idp
+      return done(null, profile);
+    }
+  );
+```
