@@ -53,3 +53,12 @@ Tha Application uses [passport-saml](https://www.passportjs.org/packages/passpor
     }
   );
 ```
+
+# Response Attributes
+
+The SAML Response is automatically decrypted by passport-saml. Within the response, Shibboleth provides certain bits of user information as oid values:
+
+* **First Name (Preffered Name):** `urn:oid:2.5.4.42`
+* **Last Name:** `urn:oid:2.5.4.4`
+* **Username:** `urn:oid:0.9.2342.19200300.100.1.1`
+* **University ID:** `urn:oid:1.3.6.1.4.1.4447.1.20`
