@@ -16,11 +16,19 @@ The server is written in TypeScript using NodeJS Express with Apollo server incl
 
 ### Shibboleth Authentication
 
+Shibboleth is the authentication provider RIT uses to sign all RIT users into RIT services. Shibboleth uses SAML2 for private key authentication handling. Makerspace uses passport-saml to create SAML requests and decrypt responses. The full process in detailed in [Authentication](https://github.com/rit-construct-makerspace/makerspace/wiki/Authentication).
+
 ### Machine API
+
+The application supports communication between access control card reader devices via a REST API located at `/api`. The API handles machine authentication requests and status updates from access devices. This is detailed in [Machine API](https://github.com/rit-construct-makerspace/makerspace/wiki/Machine_API).
 
 ### GraphQL Handler
 
+Apollo Server allows the use of GraphQL sent from the client to the server. GraphQL endpoints, or resolvers, pull requested information from the database via associated repositories. This is detailed in [Database > Querying](https://github.com/rit-construct-makerspace/makerspace/wiki/Database#querying)
+
 ### Web Service
+
+
 
 ### SQL-to-GraphQL Serving
 
