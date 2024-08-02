@@ -22,23 +22,19 @@ Shibboleth is the authentication provider RIT uses to sign all RIT users into RI
 
 The application supports communication between access control card reader devices via a REST API located at `/api`. The API handles machine authentication requests and status updates from access devices. This is detailed in [Machine API](https://github.com/rit-construct-makerspace/makerspace/wiki/Machine_API).
 
-### GraphQL Handler
+### SQL-to-GraphQL Serving
 
-Apollo Server allows the use of GraphQL sent from the client to the server. GraphQL endpoints, or resolvers, pull requested information from the database via associated repositories. This is detailed in [Database > Querying](https://github.com/rit-construct-makerspace/makerspace/wiki/Database#querying)
+Apollo Server allows the use of GraphQL sent from the client to the server. GraphQL endpoints, or resolvers, pull requested information from the database via associated repositories. This is detailed in [Database > Querying](https://github.com/rit-construct-makerspace/makerspace/wiki/Database#querying).
 
 ### Web Service
 
-
-
-### SQL-to-GraphQL Serving
-
-### Knex Migrations
+The NodeJS server serves the React client at `/app`. These directions are stored in `server.ts`. The application context, which the client uses for user information, is stored in `context.ts`. This context includes a timed session which is defined in `auth.ts`.
 
 
 ## Client
 
 ### Static Assets
 
-### 
+### GraphQL Queries
 
-## Database
+### Session
