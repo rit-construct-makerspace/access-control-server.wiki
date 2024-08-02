@@ -21,18 +21,26 @@ Tha Application uses [passport-saml](https://www.passportjs.org/packages/passpor
       //The url where the SAML request will be sent (`ENTRY_POINT` in .env)
       entryPoint: entryPoint,
 
-      //The 
+      //The format used to encrypt attributes in the request and response. (`ID_FORMAT` in .env)
+      //For RIT Shibboleth it is "urn:oasis:names:tc:SAML:2.0:nameid-format:unspecified"
       identifierFormat: process.env.ID_FORMAT ?? "",
+
+      //The private key for the x509 public key; used to decrypt the request. (`SSL_PVKEY` in .env)
       decryptionPvk: process.env.SSL_PVKEY ?? "",
-      //privateKey: process.env.SSL_PVKEY ?? "",
+
+      //The x509 public key from the IdP's metadata. (`IDP_PUBKEY` in .env)
       cert: process.env.IDP_PUBKEY ?? "",
-      //validateInResponseTo: ValidateInResponseTo.never,
+
+      //Disable requesting of Authentication Context as it is not necessary for Shibboleth
       disableRequestedAuthnContext: true,
+
+      //The encryption algorithm for sent signatures
       signatureAlgorithm: "sha256",
-      //wantAssertionsSigned: true,
+
+      //The decryption algorithm for received responses
       digestAlgorithm: "sha256",
   
-      // TODO production solution
+      //Allow 180ms delay between response signing and retrieval
       acceptedClockSkewMs: 180, // "SAML assertion not yet valid" fix
     },
     (profile: any, done: any) => {
