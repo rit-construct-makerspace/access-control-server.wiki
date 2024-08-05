@@ -34,6 +34,8 @@ JSON body:
 * HTTP 406 if user is not in system
 * HTTP 202 if user is in system
 
+
+
 ## Authorization
 ### `GET /api/auth`
 Users must complete all trainings listed for an equipment and have a staff0given access check to be able to activate a machine.
@@ -84,16 +86,142 @@ JSON body:
 
 `Allowed`: 1 if all criteria met, 0 otherwise
 
+
+
 ## Status
+### `PUT /api/status`
+Card Reader Devices are capable of reporting their operating status for display on the website.
+
+This endpoint:
+
+* Updates the status variables for the specified card reader device
+
+### Request
+JSON body:
+```json
+{
+    "Type": "Status",
+    "Machine": "186bx1",
+    "MachineType": "6",
+    "Zone": "7",
+    "Temp": "28.000",
+    "State": "Lockout",
+    "UID": "N/A",
+    "Time": "9",
+    "Source": "Startup",
+    "Frequency": "30",
+    "Key": "super_secret"
+}
+```
+`Machine`: the reader name of the machine
+
+`MachineType`: the equipment ID of the machine
+
+`Zone`: the room ID(s) (comma-separated) the machine belongs to
+
+`State`: The activity state of the machine
+
+`UID`: The University ID (or card tag) of the scanned ID card, or "N/A" if not active
+
+`Time`: The length of the most recent (or current) session in seconds
+
+`Source`: The reason for the status update
+
+`Frequency`: The number of seconds between scheduled status updates
+
+### Response
+* HTTP 403 on key mismatch
+* HTTP 400 if card reader is not in system and can not be created
+* HTTP 200 on success
+
 
 
 ## Help
+### `PUT /api/help`
+Users can press a button on the card reader to request a staff member to their location.
+
+This endpoint:
+
+* Toggles the help alert for this reader on the Access Devices webpage.
+
+### Request
+JSON body:
+```json
+{
+    "Type": "Help",
+    "Zone": "4,7,8",
+    "Machine": "kmxmill",
+    "Key": "super_secret"
+}
+```
+`Zone`: The room IDs of the machine
+
+`Machine`: The reader name of the machine
+
+### Response
+* HTTP 403 on key mismatch
+* HTTP 400 if reader is not in system
+* HTTP 200 if success
+
 
 
 ## Message
+### `PUT /api/message`
+
+This endpoint:
+
+* Creates an Audit Log with a specified message
+
+### Request
+Header params:
+```
+https://app.address/api/message/machine_id?message=Hello World!
+```
+`machine_id`: the reader name of the machine
+
+`message`: the message to post
+
+### Response
+* HTTP 400 on missing parameter
+* HTTP 200 on success
+
 
 
 ## Check
+### `GET /api/check`
 
+This endpoint:
+
+* Returns 200
+
+### Response
+* HTTP 200
 
 ## State
+### `GET /api/state/machine_id`
+
+This endpoint:
+
+* Returns the last known state of a machine
+
+### Request
+URL Path:
+```
+https://app.address/api/state/machine_id
+```
+`machine_id`: The name of the reader
+
+### Response
+* HTTP 400 if user is not in system
+* HTTP 200 on success and
+JSON body:
+```json
+{
+    "Type": "State",
+    "MachineID": "kmxmill"
+    "State": "Lockout"
+}
+```
+`MachineID`: The reader name of the machine
+
+`State`: The state of the machine according to the database
