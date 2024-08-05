@@ -33,8 +33,18 @@ The NodeJS server serves the React client at `/app`. These directions are stored
 
 ## Client
 
+The client is a React app writted in TypeScript. The client heavily uses [Material UI](https://mui.com/material-ui/) for all components and structures. Via the GraphQL resolvers, components are selectively served by checking the Role associated with the noted user. For this purpose, pages are separated into two categories, Maker and Admin. The MAKER role has access only to the Maker pages while STAFF and MENTOR have access to both maker and admin pages (however, MENTORs have access restricted to certain operations).
+
+For page routing, the client uses [React-Router](https://reactrouter.com/en/main).
+
 ### Static Assets
+
+There are two methods for storing static assets in the application. The first method is storing in `client/public`. Files in this directory will be inherently accessible at `https://app.address/app/<filename>`. The second method is placing files in the `client/src/assets` directory. When the project is build, files in this directory will be optimized and stored in the production build directory. Files stored this way must be imported in React to be used:
+```tsx
+import LogoSvg from "../assets/acronym_logo.svg";
+```
+Currently, this method only works for SVGs and other XML-based files as TypeScript cannot import other types of files.
 
 ### GraphQL Queries
 
-### Session
+The client fetches data from the server via GraphQL Queries. The queries are translated into existing resolvers in the server which provide information from the database. See [Database > Querying](https://github.com/rit-construct-makerspace/makerspace/wiki/Database#querying) for information on the server-side operations and [GraphQL Documentation](https://graphql.org/learn/queries/) for information on query structures.
