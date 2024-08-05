@@ -1,3 +1,3 @@
 The intent of the Makerspace application is to restrict access to machinery by requiring users to tap their ID cards on attached card readers that will use the Makerspace application to determine authorization. For this purpose, the application contains a REST API for the card readers to communicate with. 
 
-Certain REST endpoints involve checking an API Key. The required key is set in the server's environment variables. See [Environment Variables > API_KEY](https://github.com/rit-construct-makerspace/makerspace/wiki/Environment-Variables#api_key).
+Certain REST endpoints involve checking an API Key. The required key is set in the server's environment variables. See [Environment Variables > API_KEY](https://github.com/rit-construct-makerspace/makerspace/wiki/Environment-Variables#api_key). The card readers will store this same key and send it for comparison during certain mutative API calls.
