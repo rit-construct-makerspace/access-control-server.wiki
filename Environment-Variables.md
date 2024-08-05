@@ -75,6 +75,9 @@ If true, successful modifying API calls will be reported as an Audit Log entry.
 ## `API_DEBUG_LOGGING`
 If true, errors in any API call will be reported as an Audit Log entry.
 
+## `CLOUDPRINT_API_URL`
+The URL of the 3DPrinterOS API.
+
 
 
 # `client/.env`
