@@ -78,6 +78,36 @@ If true, errors in any API call will be reported as an Audit Log entry.
 ## `CLOUDPRINT_API_URL`
 The URL of the 3DPrinterOS API.
 
+## `CLOUDPRINT_API_USERNAME`
+The Username of a 3DPrinterOS user with permission to add users to noted workgroups.
+
+## `CLOUDPRINT_API_PASSWORD`
+The Password of the above user.
+
+## `CLOUDPRINT_API_WORKGROUP`
+The ID number of the self-service access workgroup.
+
+## `CLOUDPRINT_API_FS_WORKGROUP`
+The ID number of the full-service access workgroup.
+
+## `ID_3DPRINTEROS_QUIZ`
+The ID number of the quiz that will grant the taker self-service access.
+
+## `ID_3DPRINTEROS_FS_QUIZ`
+The ID number of the quiz that will grant the taker full-service access.
+
+## `REACT_APP_CDN_URL`
+The url of the CDN that will be used to source equipment images, training media, etc. Given a small scale, you can use Github's CDN to access media stored in a repository: `https://cdn.jsdelivr.net/gh/rit-construct-makerspace/makerspace/<directory path (i.e. client/public/)>`
+
+## `REACT_APP_CDN_EQUIPMENT_DIR`
+The directory path appended to the above url that will be used to pull equipment images based on the filename defined in the Equipment table.
+
+## `REACT_APP_DEFAULT_STAT_OPEN_TIME`
+The default open time that will be used to calculate temporal statistics on the Statistics page if no relevant Zone open time is available.
+
+## `REACT_APP_DEFAULT_STAT_CLOSE_TIME`
+The default close time that will be used to calculate temporal statistics on the Statistics page if no relevant Zone close time is available.
+
 
 
 # `client/.env`
@@ -91,6 +121,19 @@ ex: `"http://localhost:3000/graphql"`
 The url of the client's login page.
 
 ex: `"http://localhost:3000/login"`
+
+## `REACT_APP_EVENTBRITE_API_LIST_EVENTS_URL`
+The Eventbrite API url to fetch events for the noted organization.
+
+ex: `"https://www.eventbriteapi.com/v3/organizations/2287721641363/events"`
+
+## `REACT_APP_EVENTBRITE_API_KEY`
+The Eventbrite API key from a user with API access to the above organization.
+
+## `REACT_APP_EVENTBRITE_PAGE_LINK`
+The url to be attached to the "View All" link of the events module.
+
+ex: `"https://www.eventbrite.com/organizations/18748936242"`
 
 ## `PUBLIC_URL`
 
