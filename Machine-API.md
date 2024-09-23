@@ -225,3 +225,37 @@ JSON body:
 `MachineID`: The reader name of the machine
 
 `State`: The state of the machine according to the database
+
+
+## Hours
+### `GET /api/hours/zone_id`
+
+This endpoint:
+
+* Returns the admin-defined hours of a noted zone
+
+### Request
+URL Path:
+```
+https://app.address/api/hours/zone_id
+```
+`zone_id`: The ID number of the zone
+
+### Response
+* HTTP 200
+JSON body:
+```json
+{
+    "text": "Sunday OPEN: 12:00:00\nSunday CLOSE: 17:00:00\nMonday OPEN: 10:00:00 ...",
+    "obj": [
+        {
+            "id": 104,
+            "type": "OPEN",
+            "dayOfTheWeek": 1,
+            "time": "12:00:00",
+            "zoneID": 1
+        },
+        ...
+    ]
+}
+```
