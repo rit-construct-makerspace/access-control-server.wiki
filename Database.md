@@ -4,6 +4,12 @@ The database layer of this application is assumed as a PostgreSQL server. For th
 
 The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#migrations). The schema is as follows
 
+* AccessChecks
+    * id: int, not null, **Primary Key**
+    * userID: int, not null
+    * equipmentID: int, not null
+    * readyDate: date
+    * approved: bool
 * Announcements
     * id: int, not null, **Primary Key**
     * title: varchar, not null
@@ -14,6 +20,10 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * id: int, not null, **Primary Key**
     * message: text
     * dateTime: zoned timestamp
+* DataPoints
+    * id: int, not null, **Primary Key**
+    * label: text
+    * value: int
 * Equipment
     * id: int, not null, **Primary Key**
     * name: varchar
@@ -21,6 +31,15 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * inUse: boolean
     * roomID: int
     * archived: boolean
+    * imageUrl: text
+    * sopUrl: text
+* EquipmentSessions
+    * id: int, not null, **Primary Key**
+    * start: zoned timestamp
+    * userID: int
+    * sessionLength: int
+    * readerSlug: text
+    * equipmentID: int
 * Holds
     * id: int, not null, **Primary Key**
     * creatorID: int
@@ -54,11 +73,32 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * submissionDate: zoned timestamp
     * passed: boolean
     * expirationDate: zoned timestamp
+    * summary: json
 * ModulesForEquipment
     * id: int, not null, **Primary Key**
     * equipmentID: int
     * moduleID: int
-* ReservationEvetns
+* OpenHours
+    * id: int, not null, **Primary Key**
+    * type: text, not null
+    * dayOfTheWeek: int, not null
+    * time: time, not null
+    * zoneID: int
+* Readers
+    * id: int, not null,**Primary Key**
+    * machineID: int
+    * machineType: text
+    * name: text
+    * zone: text
+    * temp: float
+    * state: text
+    * currentUID: text
+    * recentSessionLength: int
+    * lastStatusReason: text
+    * scheduledStatusFreq: int
+    * lastStatusTime: zoned timestamp
+    * helpRequested: bool
+* ReservationEvents
     * id: int, not null, **Primary Key**
     * eventType: text
     * reservationID: int
@@ -84,6 +124,7 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * id: int, not null, **Primary Key**
     * name: varchar
     * archived: boolean
+    * zoneID: int
 * TrainingModule
     * id: int, not null, **Primary Key**
     * name: varchar
@@ -106,6 +147,10 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * pronouns: varchar
     * archived: boolean
     * balance: real
+    * cardTagID: text
+* Zones
+    * id: int, not null, **Primary Key**
+    * name: text
 
 * __knex_migrations__
 * __knex_migrations_lock__
