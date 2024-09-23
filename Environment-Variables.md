@@ -1,4 +1,4 @@
-This project uses dotenv to allow the definition of global variables in config files. There are twoconfig files in the project:
+This project uses dotenv to allow the definition of global variables in config files. There are two config files in the project, but if you are using a managed provided like Heroku, this will be combined into one Config Variable list:
 
 # `server/.env` - Server Config
 
