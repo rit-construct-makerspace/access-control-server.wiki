@@ -20,6 +20,7 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * id: int, not null, **Primary Key**
     * message: text
     * dateTime: zoned timestamp
+    * category: varchar
 * DataPoints
     * id: int, not null, **Primary Key**
     * label: text
@@ -33,6 +34,13 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * archived: boolean
     * imageUrl: text
     * sopUrl: text
+    * notes: text
+    * byReservationOnly: boolean
+* EquipmentInstances
+    * id: int, not null, **Primary Key**
+    * equipmentID: int, not null
+    * name: varchar
+    * status: varchar
 * EquipmentSessions
     * id: int, not null, **Primary Key**
     * start: zoned timestamp
@@ -58,14 +66,48 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * pricePerUnit: real
     * threshold: int
     * archived: boolean
-* InventoryItemLabel
+    * staffOnly: boolean
+    * storefrontVisible: boolean
+    * notes: text
+    * tagID1: int
+    * tagID2: int
+    * tagID3: int
+* ~~InventoryItemLabel~~ *DEPRECATED*
+    * ~~id: int, not null, **Primary Key**~~
+    * ~~item: int~~
+    * ~~label: int~~
+* InventoryLedger
     * id: int, not null, **Primary Key**
-    * item: int
-    * label: int
-* Label
+    * timestamp: zoned timestamp
+    * initiator: int
+    * category: varchar
+    * totalCost: float
+    * purchaser: int
+    * notes: text
+    * items: json
+* InventoryTags
     * id: int, not null, **Primary Key**
-    * label: text
-    * archived: boolean
+    * label: string
+    * color: string
+* ~~Label~~ *DEPRECATED*
+    * ~~id: int, not null, **Primary Key**~~
+    * ~~label: text~~
+    * ~~archived: boolean~~
+* MaintenanceLogs
+    * id: int, not null, **Primary Key**
+    * authorID: int
+    * equipmentID: int
+    * timestamp: zoned timestamp
+    * content: text
+    * tagID1: int
+    * tagID2: int
+    * tagID3: int
+    * instanceID: int
+* MaintenanceTags
+    * id: int, not null, **Primary Key**
+    * label: varchar
+    * color: varchar
+    * equipmentID: int
 * ModuleSubmissions
     * id: int, not null, **Primary Key**
     * moduleID: int
@@ -98,23 +140,37 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * scheduledStatusFreq: int
     * lastStatusTime: zoned timestamp
     * helpRequested: bool
-* ReservationEvents
+    * BEVer: varchar
+    * FEVer: varchar
+    * HWVar: varchar
+* ~~ReservationEvents~~ *DEPRECATED*
+    * ~~id: int, not null, **Primary Key**~~
+    * ~~eventType: text~~
+    * ~~reservationID: int~~
+    * ~~userID: int~~
+    * ~~dateTime: zoned timestamp~~
+    * ~~payload: varchar~~
+* ~~Reservations~~ *DEPRECATED*
+    * ~~id: int, not null, **Primary Key**~~
+    * ~~makerID: int~~
+    * ~~createDate: zoned timestamp~~
+    * ~~startTime: unzoned time~~
+    * ~~endTime: unzoned time~~
+    * ~~equipmentID: int~~
+    * ~~status: text~~
+    * ~~lastUpdated: zoned timestamp~~
+    * ~~archived: boolean~~
+* ResolutionLogs
     * id: int, not null, **Primary Key**
-    * eventType: text
-    * reservationID: int
-    * userID: int
-    * dateTime: zoned timestamp
-    * payload: varchar
-* Reservations
-    * id: int, not null, **Primary Key**
-    * makerID: int
-    * createDate: zoned timestamp
-    * startTime: unzoned time
-    * endTime: unzoned time
+    * authorID: int
     * equipmentID: int
-    * status: text
-    * lastUpdated: zoned timestamp
-    * archived: boolean
+    * timestamp: zoned timestamp
+    * content: text
+    * tagID1: int
+    * tagID2: int
+    * tagID3: int
+    * isntanceID: int
+    * issue: text
 * RoomSwipes
     * id: int, not null, **Primary Key**
     * dateTime: zoned timestamp
@@ -125,6 +181,30 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * name: varchar
     * archived: boolean
     * zoneID: int
+* TextFields
+    * id: int, not null, **Primary Key**
+    * value: text
+* ToolItemInstances
+    * id: int, not null, **Primary Key**
+    * typeID: int, not null
+    * uniqueIdentifier: varchar, not null
+    * locationRoomID: int
+    * locationDescription: varchar
+    * condition: varchar, not null
+    * status: varchar, not null
+    * notes: text
+    * borrowerUserID: int
+    * borrowedAt: zoned timestamp
+* ToolItemTypes
+    * id: int, not null, **Primary Key**
+    * name: varchar
+    * defaultLocationRoom: int
+    * defaultLocationDescription: varchar
+    * description: text
+    * checkoutNote: text
+    * checkinNote: text
+    * allowCheckout: boolean, not null
+    * imageUrl: varchar
 * TrainingModule
     * id: int, not null, **Primary Key**
     * name: varchar
@@ -135,7 +215,7 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * id: int, not null, **Primary Key**
     * firstName: varchar
     * lastName: varchar
-    * email: text
+    * ~~email: text~~ DEPRECATED
     * isStudent: boolean
     * privilege: text
     * registrationDate: date
@@ -148,6 +228,10 @@ The database schema contains 15 tables in addition to 2 additional tables for us
     * archived: boolean
     * balance: real
     * cardTagID: text
+    * refreshToken: varchar
+    * refreshTokenExpiration: zoned timezoned
+    * notes: text
+    * activeHold: boolean
 * Zones
     * id: int, not null, **Primary Key**
     * name: text
