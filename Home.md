@@ -45,6 +45,12 @@ import LogoSvg from "../assets/acronym_logo.svg";
 ```
 Currently, this method only works for SVGs and other XML-based files as TypeScript cannot import other types of files.
 
+Static assets can also be accessed via a CDN. GitHub comes built-in with a CDN Via JSDelivr. The address for accessing assets via this CDN is 
+```
+https://cdn.jsdelivr.net/gh/rit-construct-makerspace/makerspace/<path>
+```
+ex: [https://cdn.jsdelivr.net/gh/rit-construct-makerspace/makerspace/client/public/training%20pdfs/2024%20E16%20Embroidery%20Machine.pdf](https://cdn.jsdelivr.net/gh/rit-construct-makerspace/makerspace/client/public/training%20pdfs/2024%20E16%20Embroidery%20Machine.pdf)
+
 ### GraphQL Queries
 
 The client fetches data from the server via GraphQL Queries. The queries are translated into existing resolvers in the server which provide information from the database. See [Database > Querying](https://github.com/rit-construct-makerspace/makerspace/wiki/Database#querying) for information on the server-side operations and [GraphQL Documentation](https://graphql.org/learn/queries/) for information on query structures.
