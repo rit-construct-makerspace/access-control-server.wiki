@@ -6,8 +6,8 @@ The database schema contains 15 tables in addition to 2 additional tables for us
 
 * AccessChecks
     * id: int, not null, **Primary Key**
-    * userID: int, not null
-    * equipmentID: int, not null
+    * userID: int, not null, **FK=Users.id**
+    * equipmentID: int, not null. **FK=Equipment.id**
     * readyDate: date
     * approved: bool
 * Announcements
