@@ -219,54 +219,66 @@ Readers are Access Control Devices that regularly report their status to the ser
 
 ## ResolutionLogs
 * id: int, not null, **Primary Key**
-* authorID: int
-* equipmentID: int
+* authorID: int, **FK=Users.id**
+* equipmentID: int, **FK=Equipment.id**
 * timestamp: zoned timestamp
 * content: text
-* tagID1: int
-* tagID2: int
-* tagID3: int
-* isntanceID: int
+* tagID1: int, **FK=MaintenanceTags.id**
+* tagID2: int, **FK=MaintenanceTags.id**
+* tagID3: int, **FK=MaintenanceTags.id**
+* instanceID: int, **FK=EquipmentInstances.id**
 * issue: text
+
+Resolutions logs are structured the same as Maintenance Logs but serve a different purpose. Resolution logs outline what was done to resolve an issue in the issue log. To serve this, the `issue` column was added so the issue text can be present in the resolution log (and persist when the MaintenanceLog entry for the issue is deleted).
 
 ## RoomSwipes
 * id: int, not null, **Primary Key**
 * dateTime: zoned timestamp
-* roomID: int
-* userID: int
+* roomID: int, **FK=Rooms.id**
+* userID: int, **FK=Users.id**
+
+Room Swipes, also denoted in the API as "Welcomes", denote timestamped points where a user has entered a Zone in the makerspace.
 
 ## Rooms
 * id: int, not null, **Primary Key**
 * name: varchar
 * archived: boolean
-* zoneID: int
+* zoneID: int, **FK=Zones.id**
+
+Rooms represent actual rooms or spaces in the makerspace. They can be optionally added to a Zone to be categorized and listed on the Dashboard
 
 ## TextFields
 * id: int, not null, **Primary Key**
 * value: text
 
+TextFields contains unrelated text fields for persistent storage.
+
 ## ToolItemInstances
 * id: int, not null, **Primary Key**
-* typeID: int, not null
+* typeID: int, not null, **FK=ToolItemTypes.id**
 * uniqueIdentifier: varchar, not null
-* locationRoomID: int
+* locationRoomID: int, **FK=Rooms.id**
 * locationDescription: varchar
 * condition: varchar, not null
 * status: varchar, not null
 * notes: text
-* borrowerUserID: int
+* borrowerUserID: int, **FK=Users.id**
 * borrowedAt: zoned timestamp
+
+Tool Item Instances, sometimes denoted simply as "Tool Items", are borrowable tools or items that can be loaned out to users. The condition and location of these items are sstrictly tracked unlike Inventory Items.
 
 ## ToolItemTypes
 * id: int, not null, **Primary Key**
 * name: varchar
-* defaultLocationRoom: int
+* defaultLocationRoom: int, **FK=Rooms.id**
 * defaultLocationDescription: varchar
 * description: text
 * checkoutNote: text
 * checkinNote: text
 * allowCheckout: boolean, not null
 * imageUrl: varchar
+
+Tool Item Types cateogize Tool Item Instances and contain more overall information regarding the items.
 
 ## TrainingModule
 * id: int, not null, **Primary Key**
@@ -292,14 +304,20 @@ Readers are Access Control Devices that regularly report their status to the ser
 * archived: boolean
 * balance: real
 * cardTagID: text
-* refreshToken: varchar
-* refreshTokenExpiration: zoned timezoned
+* ~~refreshToken: varchar~~ unimplemented
+* ~~refreshTokenExpiration: zoned timezoned~~ unimplemented
 * notes: text
 * activeHold: boolean
+
+Users contains any user that has ever logged into the site. AAll necessary information is represented. The columns `universityID` and `cardTagID` contain very similar information. `universityID` is the user's unique university ID encrypted by our salted SHA256 hash. `cardTagID` is also the unique university ID but instead encrypted by the university's algorithm. This is the value provided when an RIT ID is scanned. For policy reasons, we cannot decrypt the ID with our current equipment, so we instead record the Card Tag ID manually during a user's first time in the makerspace for use in authentication.
 
 ## Zones
 * id: int, not null, **Primary Key**
 * name: text
+
+Zones are a means of categorizing Rooms.
+
+
 
 
 * __knex_migrations__
