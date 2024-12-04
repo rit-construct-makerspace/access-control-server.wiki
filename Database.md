@@ -467,10 +467,10 @@ const AccessChecksResolver = {
 export default AccessChecksResolver;
 ```
 
-note the user of `isAllowed`. This function derives from ApolloContext and can be used to restrict actions to certain privilege levels. Users not of the specified privilege levels are thrown an error. This is the main means by which confidentiality and integrity is enforced. 
+Note the use of `isAllowed`. This function derives from ApolloContext and can be used to restrict actions to certain privilege levels. Users not of the specified privilege levels are thrown an error. This is the main means by which confidentiality and integrity is enforced. 
 
 The `args` property can be used to reference the parameters defined by the declaration in the schema. 
 
 ## Repositories
 
-
+Repositories are the files that contain the functions that directly query the database. These functions use [Knex](https://knexjs.org/) to build queries during runtime and recieve results asynchronously.
