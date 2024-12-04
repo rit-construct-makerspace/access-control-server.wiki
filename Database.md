@@ -358,11 +358,119 @@ knex seed:run --specific=seed_test_data.ts --knexfile knexFile.ts
 ```
 
 # Querying
+This application uses GrpahQL for querying the database from the client. Queries and their implementations are defined on the server-side using GraphQL Schemas and Resolvers respectively. These queries are called on the client side using gql templates.
 
 ## Schemas
+`server/src/schema.ts` contains a list of every TypeDef (also called Schemas) and Resolver in use. 
 
-## Repsoitories
+The schemas themselves are stored in `server/src/schemas`. A schema file resembles the following:
+
+```ts
+import { gql } from "graphql-tag";
+
+export const AccessCheckTypeDefs = gql`
+    type AccessCheck {
+        id: ID!,
+        userID: ID,
+        equipmentID: ID,
+        readyDate: DateTime,
+        approved: Boolean
+    }
+
+    extend type Query {
+        accessChecks: [AccessCheck]
+        accessCheck(id: ID!): AccessCheck
+        unapprovedAccessChecks: [AccessCheck]
+        approvedAccessChecks: [AccessCheck]
+    }
+
+    extend type Mutation {
+        approveAccessCheck(id: ID!): AccessCheck
+        unapproveAccessCheck(id: ID!): AccessCheck
+        createAccessCheck(userID: ID!, equipmentID: ID!): Boolean
+        refreshAccessChecks(userID: ID!): Boolean
+    }
+`;
+```
+
+Types in this case are translations of the object represented in the database. GraphQL only has certain primitive types, but you can also reference other custom defined GraphQL types like this one.
+
+Each Schema file contains a Query type extension and a Mutation type extension. These extensions add to what queries and mutations can be called by the client. Anything in the parenthesis of a query or mutation declaration is a parameter.
+
+Note that Queries *only* should be used to retrieve data. Mutations on the other hand should be used to modify data.
 
 ## Resolvers
+
+Resolvers contain the coded definitions of each type, query, and mutation defined in the matching Schema. A resolver for the above schema looks like this (some parts are cut for brevity).
+
+```ts
+import * as EquipmentRepo from "../repositories/Equipment/EquipmentRepository.js";
+import { Privilege } from "../schemas/usersSchema.js";
+import { ApolloContext } from "../context.js";
+import { accessCheckExists, createAccessCheck, getAccessCheckByID, getAccessChecks, getAccessChecksByApproved, purgeUnapprovedAccessChecks, setAccessCheckApproval } from "../repositories/Equipment/AccessChecksRepository.js";
+import { createLog } from "../repositories/AuditLogs/AuditLogRepository.js";
+import { getUserByID, getUsersFullName } from "../repositories/Users/UserRepository.js";
+import { GraphQLError } from "graphql";
+const AccessChecksResolver = {
+
+  Query: {
+    accessChecks: async (
+      _parent: any,
+      _args: any,
+      { ifAllowed }: ApolloContext) =>
+      ifAllowed([Privilege.MENTOR, Privilege.STAFF], async () => {
+        return await getAccessChecks();
+      }),
+
+    accessCheck: async (
+      _parent: any,
+      args: { id: number },
+      { ifAllowed }: ApolloContext) =>
+      ifAllowed([Privilege.MENTOR, Privilege.STAFF], async () => {
+        return await getAccessCheckByID(args.id)
+      }),
+
+    ...
+  },
+
+  Mutation: {
+    approveAccessCheck: async (
+      _parent: any,
+      args: { id: number },
+      { ifAllowed }: ApolloContext) =>
+      ifAllowed([Privilege.MENTOR, Privilege.STAFF], async (user) => {
+        const check = await getAccessCheckByID(args.id);
+        if (!check) throw new GraphQLError("Access Check does not exist");
+        const equipment = await EquipmentRepo.getEquipmentByID(check?.equipmentID);
+        if (!equipment) throw new GraphQLError("Equipment does not exist");
+        const affectedUser = await getUserByID(check.userID);
+        if (!affectedUser) throw new GraphQLError("User does not exist");
+        await createLog(`{user} approved the {equipment} access check for {user}`, `admin`,
+          { id: user.id, label: getUsersFullName(user) }, { id: equipment.id, label: equipment.name }, { id: affectedUser.id, label: getUsersFullName(affectedUser) });
+        return await setAccessCheckApproval(args.id, true);
+      }),
+
+    createAccessCheck: async (
+      _parent: any,
+      args: { userID: number, equipmentID: number },
+      { ifAllowed }: ApolloContext) =>
+      ifAllowed([Privilege.STAFF], async () => {
+        const result = await createAccessCheck(args.userID, args.equipmentID);
+        return true;
+      }),
+
+    ...
+
+  }
+};
+
+export default AccessChecksResolver;
+```
+
+note the user of `isAllowed`. This function derives from ApolloContext and can be used to restrict actions to certain privilege levels. Users not of the specified privilege levels are thrown an error. This is the main means by which confidentiality and integrity is enforced. 
+
+The `args` property can be used to reference the parameters defined by the declaration in the schema. 
+
+## Repositories
 
 
