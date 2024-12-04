@@ -108,7 +108,19 @@ The default open time that will be used to calculate temporal statistics on the 
 ## `REACT_APP_DEFAULT_STAT_CLOSE_TIME`
 The default close time that will be used to calculate temporal statistics on the Statistics page if no relevant Zone close time is available.
 
+## `SLACK_CHANNEL_ID`
+The ID of the Slack channel that the server will send service notifications to. Note that the Slack bot must be joined to the channel.
 
+## `SLACK_TOKEN`
+The API Token for the Slack bot.
+
+## `STAT_TIMEZONE`
+The timezone all statistics should be set to on translation. Uses Postgresql notation.
+
+ex: `EDT`
+
+## `TRAINING_MAX_ATTEMPTS_PER_DAY_BEFORE_LOCK`
+The number of times a user must fail a training for a training hold to be placed on that specific training. Seeting this to 
 
 # `client/.env`
 
