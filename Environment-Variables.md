@@ -31,6 +31,12 @@ The postgress database slug.
 
 ex: `pgdb`
 
+## DB_SCHEMA
+a string denoting which schema to use - used to select between default, production schema 'public' and the developer schema 'dev'. If ommitted, the default public schema will be used
+
+## RUN_DATABASE_SYNC_TO_DEV
+If true, at 4 AM, copy the data from the production database into the dev database so developers have recent data to work with. If missing or not true, do not do this.
+
 ## `NODE_ENV`
 The type of environment mode the server should start in. This makes a major difference in how user authentication will work. See [Authentication](https://github.com/rit-construct-makerspace/makerspace/wiki/Authentication).
 
