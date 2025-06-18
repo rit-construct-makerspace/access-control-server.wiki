@@ -259,3 +259,146 @@ JSON body:
     ]
 }
 ```
+
+
+## Inventory
+### `GET /api/inv`
+
+This endpoint:
+
+* Returns a list of inventory items based on defined Type.
+
+### Request
+JSON body:
+```json
+{
+    "Type": "internal",
+    "Key": "inv_super_secret"
+}
+```
+`Type`: public / internal / staff / all. Any value other than public requires the `Key`.
+
+### Response
+* HTTP 200
+JSON body:
+```json
+{
+    "count": 107,
+    "type": "all",
+    "items": [
+        {
+            "id": 239,
+            "image": null,
+            "name": "BigRep Master Spool PLA Black",
+            "unit": "spool",
+            "pluralUnit": "spools",
+            "count": 4,
+            "pricePerUnit": 100,
+            "threshold": 0,
+            "staffOnly": null,
+            "storefrontVisible": null,
+            "notes": null,
+            "tagID1": 5,
+            "tagID2": null,
+            "tagID3": null
+        },
+        ...
+    ]
+}
+```
+
+
+## Inventory Count
+### `GET /api/inv/item_id`
+
+This endpoint:
+
+* Returns the number currently in the inventory for a specified item
+
+### Request
+URL Path
+```
+https://app.address/api/inv/item_id
+```
+`item_id`: the id of the item to fetch
+
+### Response
+* HTTP 200
+JSON body:
+```json
+{
+    "count": 107
+}
+```
+
+
+## Inventory Add
+### `GET /api/inv/add/item_id`
+
+This endpoint:
+
+* Increments the count of a defined item by the number provided and returns the new count.
+
+### Request
+URL Path
+```
+https://app.address/api/inv/add/item_id
+```
+`item_id`: the id of the item to modify
+
+### Request
+JSON body:
+```json
+{
+    "Key": "super_secret_inv",
+    "Inc": 2,
+    "UID": "aa11bb22cc33dd"
+}
+```
+`Inc`: Number to increment the count by. Can be negative.
+`UID`: Optional. If set, will attribute any actions to the noted user.
+
+### Response
+* HTTP 200
+JSON body:
+```json
+{
+    "count": 3,
+}
+```
+
+
+## Inventory Set
+### `GET /api/inv/set/item_id`
+
+This endpoint:
+
+* Sets the count of a defined item to the number provided and returns the new count.
+
+### Request
+URL Path
+```
+https://app.address/api/inv/set/item_id
+```
+`item_id`: the id of the item to modify
+
+### Request
+JSON body:
+```json
+{
+    "Key": "super_secret_inv",
+    "Count": 2,
+    "UID": "aa11bb22cc33dd"
+}
+```
+`Inc`: Number to set the count to. Cannot be negative.
+`UID`: Optional. If set, will attribute any actions to the noted user.
+
+### Response
+* HTTP 200
+JSON body:
+```json
+{
+    "count": 3,
+}
+```
