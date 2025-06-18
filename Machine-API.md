@@ -333,7 +333,7 @@ JSON body:
 
 
 ## Inventory Add
-### `GET /api/inv/add/item_id`
+### `POST /api/inv/add/item_id`
 
 This endpoint:
 
@@ -369,7 +369,7 @@ JSON body:
 
 
 ## Inventory Set
-### `GET /api/inv/set/item_id`
+### `POST /api/inv/set/item_id`
 
 This endpoint:
 
