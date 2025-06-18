@@ -356,6 +356,7 @@ JSON body:
 }
 ```
 `Inc`: Number to increment the count by. Can be negative.
+
 `UID`: Optional. If set, will attribute any actions to the noted user.
 
 ### Response
@@ -392,6 +393,7 @@ JSON body:
 }
 ```
 `Inc`: Number to set the count to. Cannot be negative.
+
 `UID`: Optional. If set, will attribute any actions to the noted user.
 
 ### Response
