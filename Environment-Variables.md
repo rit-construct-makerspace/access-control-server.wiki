@@ -1,5 +1,7 @@
 This project uses dotenv to allow the definition of global variables in config files. There are two config files in the project, but if you are using a managed provided like Heroku, this will be combined into one Config Variable list:
 
+To differentiate, all env variables beginning with `VITE_` are used on the client (with the exception of VITE_URL and VITE_ORIGIN which both server and client need to know about)
+
 # `server/.env` - Server Config
 
 ## `DATABASE_URL`
@@ -12,13 +14,14 @@ The name of the cookie that will be used to store the login session information.
 
 ex: `super_secret`
 
-## `REACT_APP_ORIGIN`
+## `VITE_ORIGIN`
 The url of the client react application. This is what the server runner will point to for page requests.
+This also allows calls from the hot-reloading-client to go through the graphql server with CORS issues
 
 ex: `http://localhost:3000`
 
-## `REACT_APP_URL`
-The url of the base url that clients should navigate to to access the web application. This will often be the same as `REACT_APP_ORIGIN`.
+## `VITE_URL`
+The url of the base url that clients should navigate to to access the web application. This will often be the same as `VITE_ORIGIN`.
 
 ## `POSTGRES_USER`
 The postgres user name. This user should have complete read/write permissions for the database.
@@ -34,8 +37,6 @@ ex: `pgdb`
 ## DB_SCHEMA
 a string denoting which schema to use - used to select between default, production schema 'public' and the developer schema 'dev'. If ommitted, the default public schema will be used
 
-## RUN_DATABASE_SYNC_TO_DEV
-If true, at 4 AM, copy the data from the production database into the dev database so developers have recent data to work with. If missing or not true, do not do this.
 
 ## `NODE_ENV`
 The type of environment mode the server should start in. This makes a major difference in how user authentication will work. See [Authentication](https://github.com/rit-construct-makerspace/makerspace/wiki/Authentication).
@@ -102,16 +103,16 @@ The ID number of the quiz that will grant the taker self-service access.
 ## `ID_3DPRINTEROS_FS_QUIZ`
 The ID number of the quiz that will grant the taker full-service access.
 
-## `REACT_APP_CDN_URL`
+## `VITE_CDN_URL`
 The url of the CDN that will be used to source equipment images, training media, etc. Given a small scale, you can use Github's CDN to access media stored in a repository: `https://cdn.jsdelivr.net/gh/rit-construct-makerspace/makerspace/<directory path (i.e. client/public/)>`
 
-## `REACT_APP_CDN_EQUIPMENT_DIR`
+## `VITE_CDN_EQUIPMENT_DIR`
 The directory path appended to the above url that will be used to pull equipment images based on the filename defined in the Equipment table.
 
-## `REACT_APP_DEFAULT_STAT_OPEN_TIME`
+## `VITE_DEFAULT_STAT_OPEN_TIME`
 The default open time that will be used to calculate temporal statistics on the Statistics page if no relevant Zone open time is available.
 
-## `REACT_APP_DEFAULT_STAT_CLOSE_TIME`
+## `VITE_DEFAULT_STAT_CLOSE_TIME`
 The default close time that will be used to calculate temporal statistics on the Statistics page if no relevant Zone close time is available.
 
 ## `SLACK_CHANNEL_ID`
@@ -130,25 +131,25 @@ The number of times a user must fail a training for a training hold to be placed
 
 # `client/.env`
 
-## `REACT_APP_GRAPHQL_URL`
+## `VITE_GRAPHQL_URL`
 The url of GraphQL's runner. This is the client url + `/graphql`
 
 ex: `"http://localhost:3000/graphql"`
 
-## `REACT_APP_LOGIN_URL`
+## `VITE_LOGIN_URL`
 The url of the client's login page.
 
 ex: `"http://localhost:3000/login"`
 
-## `REACT_APP_EVENTBRITE_API_LIST_EVENTS_URL`
+## `VITE_EVENTBRITE_API_LIST_EVENTS_URL`
 The Eventbrite API url to fetch events for the noted organization.
 
 ex: `"https://www.eventbriteapi.com/v3/organizations/2287721641363/events"`
 
-## `REACT_APP_EVENTBRITE_API_KEY`
+## `VITE_EVENTBRITE_API_KEY`
 The Eventbrite API key from a user with API access to the above organization.
 
-## `REACT_APP_EVENTBRITE_PAGE_LINK`
+## `VITE_EVENTBRITE_PAGE_LINK`
 The url to be attached to the "View All" link of the events module.
 
 ex: `"https://www.eventbrite.com/organizations/18748936242"`
