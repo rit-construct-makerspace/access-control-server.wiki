@@ -2,72 +2,10 @@ The database layer of this application is assumed as a PostgreSQL server. For th
 
 # Schema
 
-The database schema contains 15 tables in addition to 2 additional tables for use in [knex migrations](#migrations). The schema is as follows
+The database schema contains many relevant tables and 2 additional tables for use in [knex migrations](#migrations). 
 
-## AccessChecks
-* id: int, not null, **Primary Key**
-* userID: int, not null, **FK=Users.id**
-* equipmentID: int, not null. **FK=Equipment.id**
-* readyDate: date
-* approved: bool
+The most up to date schema is described in `server/src/db/tables.ts` as comments for each row.
 
-Contains all Access Checks. Access Checks are items that must be manually marked approved by MENTORs or STAFF to gain access to equipment. Entries are added automatically when all trainings required for an equipment are completed by a user.
-
-## Announcements
-* id: int, not null, **Primary Key**
-* title: varchar, not null
-* description: varchar
-* postDate: date
-* ~~expDate: date~~ unimplemented
-
-Contains announcements. Announcements are markdown text entries that appear on the home page.
-
-## AuditLogs
-* id: int, not null, **Primary Key**
-* message: text
-* dateTime: zoned timestamp
-* category: varchar
-
-Audit logs are automatically made entries reporting various actions on the server-side.
-
-## DataPoints
-* id: int, not null, **Primary Key**
-* label: text
-* value: int
-
-DataPoints stores labeled int values for sustainment between server restarts.
-
-## Equipment
-* id: int, not null, **Primary Key**
-* name: varchar
-* addedAt: zoned timestamp
-* ~~inUse: boolean~~ *DEPRECATED*
-* roomID: int
-* archived: boolean
-* imageUrl: text
-* sopUrl: text
-* notes: text
-* byReservationOnly: boolean
-
-Equipment is intended to include any model of equipment in the employ of the makerspace. Archived Equipment (also denoted as "Hidden") are not visible to MAKERs and are additionally exempt from automatic Access Check creation during Access Check refreshes. 
-
-## EquipmentInstances
-* id: int, not null, **Primary Key**
-* equipmentID: int, not null, **FK=Equipment.id**
-* name: varchar
-* status: varchar
-
-Equipment Instances are invidual items present in the makerspace. They are children of entires in the Equipment Table. Instances are currently only used for reference in Maintenance and Resolution Logs.
-
-## EquipmentSessions
-* id: int, not null, **Primary Key**
-* start: zoned timestamp
-* userID: int, **FK=Users.id**
-* sessionLength: int
-* readerSlug: text
-* equipmentID: int, **FK=Equipment.id**
-
-Equipment Sessions are created to represent lengths of time where an ACS device for a known Equipment is 'Active'. These entries are currently only used for statistics.
 
 ## Holds
 * id: int, not null, **Primary Key**
