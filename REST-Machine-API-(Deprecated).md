@@ -3,7 +3,7 @@ The intent of the Makerspace application is to restrict access to machinery by r
 
 
 > [!CAUTION]
-> This page defines the old, REST API for this
+> This page defines the old, REST API for machine communications. 
 > The new system uses websockets for bidirectional, low latency communications and is not documented yet (for shame)
 
 # Key
